@@ -20,6 +20,11 @@ export type BankHolidaysResponse = {
 	}
 }
 
+export type RegionOutletContext = {
+	region: Division;
+	data: BankHolidaysResponse;
+}
+
 export type BankHolidayState =
 	| { status: 'loading' }
 	| { status: 'error' }
