@@ -4,6 +4,7 @@ import RootRedirectPage from "./components/pages/RootRedirectPage"
 import NotFoundPage from "./components/pages/NotFoundPage"
 import RegionLayout from "./components/Layout/RegionLayout"
 import RegionHomePage from "./components/pages/RegionHomePage"
+import RegionAllPage from "./components/pages/RegionAllPage"
 
 export default function App() {
 
@@ -15,7 +16,7 @@ export default function App() {
 				<Route path="/" element={<RootRedirectPage />} />
 				<Route path="/:region" element={<RegionLayout bankHolidays={bankHolidays} />}>
 					<Route index element={<RegionHomePage />} />
-					<Route path="all" element={<p>Region All placeholder</p>} />
+					<Route path="all" element={<RegionAllPage />} />
 				</Route>
 				<Route path="*" element={<NotFoundPage />} />
 			</Routes>

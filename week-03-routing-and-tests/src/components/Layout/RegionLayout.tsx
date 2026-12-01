@@ -1,5 +1,5 @@
-import { Outlet, useNavigate, useParams } from "react-router";
-import { divisionLabels, type Division, type RegionOutletContext, } from "../../data/api";
+import { Outlet, useLocation, useNavigate, useParams } from "react-router";
+import { divisionLabels, type Division, type RegionOutletContext } from "../../data/api";
 import ErrorStatus from "../ErrorStatus";
 import LoadingStatus from "../LoadingStatus";
 import Region from "../Region";
@@ -8,24 +8,27 @@ import NotFoundPage from "../pages/NotFoundPage";
 import type { UseBankHolidaysResult } from "../../hooks/useBankHolidays";
 
 type RegionLayoutProps = {
-	bankHolidays: UseBankHolidaysResult
+	bankHolidays: UseBankHolidaysResult;
 }
 
 export default function RegionLayout({ bankHolidays }: RegionLayoutProps) {
 	const { region } = useParams()
 	const navigate = useNavigate()
+	const { pathname } = useLocation()
 	const { state, tryAgain } = bankHolidays
+	const isAllPage = pathname.endsWith("/all")
 
 	if (!isDivision(region)) {
 		return <NotFoundPage />
 	}
 
 	function handleRegionChange(newRegion: Division) {
-		navigate(`/${newRegion}`)
+		navigate(isAllPage ? `/${newRegion}/all` : `/${newRegion}`)
 	}
 
 	return (
 		<>
+			<title>{`${divisionLabels[region]}: ${isAllPage ? 'all' : ''} bank holidays`}</title>
 			<h1>UK bank holidays</h1>
 			<p className="page-intro">Upcoming bank holidays from GOV.UK, by region.</p>
 

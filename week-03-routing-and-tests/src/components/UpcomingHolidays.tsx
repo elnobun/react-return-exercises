@@ -1,14 +1,18 @@
-import type { BankHolidayEvent } from "../data/api";
+import { Link } from "react-router";
+import type { BankHolidayEvent, Division } from "../data/api";
 import { formatHolidayDate } from "../utils/formatData";
 
 type UpcomingHolidaysProps = {
-	upcomingHolidays: BankHolidayEvent[]
+	region: Division;
+	upcomingHolidays: BankHolidayEvent[];
+	totalCount: number
 }
 
-export default function UpcomingHolidays({ upcomingHolidays }: UpcomingHolidaysProps) {
+export default function UpcomingHolidays({ region, upcomingHolidays, totalCount }: UpcomingHolidaysProps) {
+
 	return (
 		<section className="card" aria-labelledby="upcoming-heading">
-			<h2 id="upcoming-heading">Upcoming bank holidays</h2>
+			<h2 id="upcoming-heading">After that</h2>
 			<ul className="holiday-list">
 				{upcomingHolidays.map(holiday => (
 					<li key={holiday.date}>
@@ -20,6 +24,9 @@ export default function UpcomingHolidays({ upcomingHolidays }: UpcomingHolidaysP
 					</li>
 				))}
 			</ul>
+			<p className="see-all">
+				<Link to={`/${region}/all`} className="text-link">See all {totalCount} upcoming bank holidays</Link>
+			</p>
 		</section>
 	)
 }

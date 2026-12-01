@@ -16,8 +16,8 @@ export default function RegionHomePage() {
 	const regionHolidays = [...data[region].events].sort((a, b) => a.date.localeCompare(b.date))
 
 	const upcomingHolidays = regionHolidays.filter(event => event.date >= todayISO)
-
 	const nextHoliday = upcomingHolidays[0]
+	const nextThreeHolidays = upcomingHolidays.slice(1, 4)
 
 	const years = regionHolidays.map(event => Number(event.date.slice(0, 4)))
 	const minYear = years.length ? Math.min(...years) : null
@@ -40,7 +40,7 @@ export default function RegionHomePage() {
 				/>
 			)}
 
-			<UpcomingHolidays upcomingHolidays={upcomingHolidays} />
+			<UpcomingHolidays upcomingHolidays={nextThreeHolidays} totalCount={upcomingHolidays.length} region={region} />
 
 			<CheckHolidayDate
 				dateState={dateState}

@@ -134,6 +134,23 @@ button:focus-visible {
 	border-color: #e8c4c4;
 }
 
+.text-link {
+	color: var(--accent);
+	font-weight: 600;
+	text-underline-offset: 0.15em;
+}
+
+.see-all {
+	margin: 0;
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--border);
+}
+
+.back-link {
+	display: inline-block;
+	margin: 0 0 1rem;
+}
+
 /* Next holiday */
 .next-holiday {
 	background: var(--accent-bg);
@@ -205,4 +222,58 @@ button:focus-visible {
 
 .check-result-no {
 	background: var(--page);
+}
+
+/* Full list: one card per year */
+.year-heading {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+}
+
+.year-count {
+	color: var(--muted);
+	font-size: 0.9rem;
+	font-weight: 400;
+}
+
+/* Not found */
+.region-links {
+	margin: 0.5rem 0 0;
+	padding-left: 1.25rem;
+}
+
+.region-links li {
+	padding: 0.25rem 0;
+}
+
+/* Wider screens */
+@media (min-width: 40rem) {
+	.page {
+		padding: 2rem 1.25rem;
+	}
+
+	.page h1 {
+		font-size: 1.75rem;
+	}
+
+	.card {
+		padding: 1rem 1.25rem;
+	}
+
+	.holiday-list li {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.25rem 1rem;
+		padding: 0.625rem 0;
+	}
+
+	.holiday-list li:first-child {
+		padding-top: 0;
+	}
+
+	.holiday-date {
+		white-space: nowrap;
+	}
 }
