@@ -28,7 +28,7 @@ export default function RegionLayout({ bankHolidays }: RegionLayoutProps) {
 
 	return (
 		<>
-			<title>{`${divisionLabels[region]}: ${isAllPage ? 'all' : ''} bank holidays`}</title>
+			<title>{`${divisionLabels[region]}: ${isAllPage ? 'all ' : ''}bank holidays`}</title>
 			<h1>UK bank holidays</h1>
 			<p className="page-intro">Upcoming bank holidays from GOV.UK, by region.</p>
 
