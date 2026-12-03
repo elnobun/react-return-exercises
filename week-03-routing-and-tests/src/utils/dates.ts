@@ -2,11 +2,13 @@ import type { BankHolidayEvent, DateState } from "../data/api"
 
 export function getDateState(
 	submittedDate: string | null,
-	minYear: number | null,
-	maxYear: number | null,
 	regionHolidays: BankHolidayEvent[]): DateState {
 	if (submittedDate === null) return { status: 'idle' }
 	if (!submittedDate) return { status: 'dateNotSelected' }
+
+	const years = regionHolidays.map(event => Number(event.date.slice(0, 4)))
+	const minYear = years.length ? Math.min(...years) : null
+	const maxYear = years.length ? Math.max(...years) : null
 
 	const selectedYear = Number(submittedDate.slice(0, 4))
 	if (maxYear && selectedYear > maxYear) {

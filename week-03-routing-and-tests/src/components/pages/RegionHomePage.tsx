@@ -19,11 +19,7 @@ export default function RegionHomePage() {
 	const nextHoliday = upcomingHolidays[0]
 	const nextThreeHolidays = upcomingHolidays.slice(1, 4)
 
-	const years = regionHolidays.map(event => Number(event.date.slice(0, 4)))
-	const minYear = years.length ? Math.min(...years) : null
-	const maxYear = years.length ? Math.max(...years) : null
-
-	const dateState: DateState = getDateState(submittedDate, minYear, maxYear, regionHolidays)
+	const dateState: DateState = getDateState(submittedDate, regionHolidays)
 
 	function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
 		e.preventDefault()
