@@ -2,7 +2,7 @@
 
 The Week 2 bank holidays app, changed after a (fictional) client request: a short home page per region, a full list grouped by year, links that open a region directly, and automated tests with a CI check. Built with React and TypeScript. Part of my 16-week return to frontend development; see the [exercise index](../README.md).
 
-**Live:** (add the Vercel link in step 8)
+**Live:** [UK bank holidays with routing](https://ellis-uk-bank-holidays-routes.vercel.app)
 
 ## Run it
 
