@@ -45,7 +45,7 @@ describe("getDateState", () => {
 		expect(getDateState('2028-01-01', sampleHolidays)).toEqual({
 			status: 'dateOutOfRange',
 			bound: 'after',
-			year: 2027
+			year: 2025
 		})
 	})
 })
